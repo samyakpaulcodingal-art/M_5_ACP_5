@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Asynchronous Functions in JS</title>
+</head>
+<body>
+
+    <h2>Asynchronous Functions in JavaScript</h2>
+
+    <button onclick="startProcess()">Start Process</button>
+    <p id="output"></p>
+
+    <script>
+        // Asynchronous function
+        function fetchData() {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve(10); // async result
+                }, 2000);
+            });
+        }
+
+        // Function dependent on async result
+        async function startProcess() {
+            document.getElementById("output").innerHTML = "Loading...";
+
+            let result = await fetchData(); // waiting for async result
+            let finalResult = result * 2;
+
+            document.getElementById("output").innerHTML =
+                "Final Result: " + finalResult;
+        }
+    </script>
+
+</body>
+</html>
